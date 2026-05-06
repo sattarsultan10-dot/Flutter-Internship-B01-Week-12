@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "980617437678",
+    "project_id": "payment-integration-e-commerce",
+    "storage_bucket": "payment-integration-e-commerce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:980617437678:android:42a4e4e449f815295caeff",
+        "android_client_info": {
+          "package_name": "com.example.payment_integration_e_commerce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCucbJfv8IHspVNOio5KG_l11BM7LcIvQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
