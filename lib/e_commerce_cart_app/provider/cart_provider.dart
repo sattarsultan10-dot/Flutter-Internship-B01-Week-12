@@ -6,7 +6,9 @@ class CartProvider with ChangeNotifier {
 
   List<CartItem> get items => _items;
 
-  //  Add to cart
+  String _couponCode = "";
+
+  // Add to cart
   void addToCart(CartItem item) {
     int index = _items.indexWhere((e) => e.id == item.id);
 
@@ -19,13 +21,13 @@ class CartProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //  Increase quantity
+  // Increase quantity
   void increment(String id) {
     _items.firstWhere((e) => e.id == id).quantity++;
     notifyListeners();
   }
 
-  //  Decrease quantity
+  // Decrease quantity
   void decrement(String id) {
     final item = _items.firstWhere((e) => e.id == id);
 
@@ -38,37 +40,40 @@ class CartProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //  subtotal
+  // Subtotal
   double get subtotal {
     return _items.fold(0, (sum, item) {
       return sum + (item.price * item.quantity);
     });
   }
 
-  // tax (10%)
+  // Tax
   double get tax => subtotal * 0.10;
 
-  //  shipping
-  double get shipping => subtotal > 500 ? 0 : 50;
+  // Shipping
+  double get shipping {
+    if (subtotal == 0) return 0;
+    return subtotal > 500 ? 0 : 50;
+  }
 
-  //  discount
-  double _discount = 0;
-
+  // Apply coupon
   void applyDiscount(String code) {
-    if (code == "SAVE10") {
-      _discount = subtotal * 0.10;
-    } else {
-      _discount = 0;
-    }
+    _couponCode = code;
     notifyListeners();
   }
 
-  double get discount => _discount;
+  // Discount
+  double get discount {
+    if (_couponCode == "SAVE10") {
+      return subtotal * 0.10;
+    }
+    return 0;
+  }
 
-  //  total
+  // Total
   double get total => subtotal + tax + shipping - discount;
 
-  //  clear cart
+  // Clear cart
   void clearCart() {
     _items.clear();
     notifyListeners();
